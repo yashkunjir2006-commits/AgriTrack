@@ -430,25 +430,4 @@ def data_management():
     )
 
 
-# -------------------------
-# CREATE DEMO ADMIN
-# -------------------------
 
-@main.route("/setup-admin")
-def setup_admin():
-    existing_user = User.query.filter_by(
-        username="admin"
-    ).first()
-
-    if existing_user:
-        return "Admin account already exists."
-
-    admin = User(
-        username="admin",
-        password_hash=generate_password_hash("admin123")
-    )
-
-    db.session.add(admin)
-    db.session.commit()
-
-    return "Admin created. Username: admin | Password: admin123"
