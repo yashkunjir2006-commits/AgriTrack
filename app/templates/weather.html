@@ -1,0 +1,114 @@
+
+{% extends "base.html" %}
+{% block title %}Weather Records{% endblock %}
+{% block page_name %}Weather Records{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">ENVIRONMENTAL MONITORING</span>
+        <h1>Weather Records</h1>
+        <p>Track temperature, humidity and rainfall across locations.</p>
+    </div>
+</div>
+
+<div class="panel form-panel">
+    <div class="panel-header">
+        <div>
+            <h3>Add Weather Observation</h3>
+            <p>Record weather conditions at a field location.</p>
+        </div>
+        <i class="fas fa-cloud-sun panel-icon"></i>
+    </div>
+
+    <form method="POST" action="{{ url_for('main.add_weather') }}">
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Location</label>
+                <input name="location" placeholder="Enter location" required>
+            </div>
+
+            <div class="form-group">
+                <label>Recorded Date</label>
+                <input type="date" name="recorded_date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Temperature (°C)</label>
+                <input type="number" name="temperature" step="0.1" placeholder="30">
+            </div>
+
+            <div class="form-group">
+                <label>Humidity (%)</label>
+                <input type="number" name="humidity" min="0" max="100"
+                       step="0.1" placeholder="70">
+            </div>
+
+            <div class="form-group">
+                <label>Rainfall (mm)</label>
+                <input type="number" name="rainfall" min="0"
+                       step="0.1" placeholder="10">
+            </div>
+
+            <div class="form-group">
+                <label>Wind Speed (km/h)</label>
+                <input type="number" name="wind_speed" min="0"
+                       step="0.1" placeholder="5">
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Save Weather Record
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <div>
+            <h3>Weather History</h3>
+            <p>{{ weather_records|length }} observations available</p>
+        </div>
+
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input id="tableSearch" placeholder="Search weather records...">
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table id="weatherTable">
+            <thead>
+                <tr>
+                    <th>DATE</th>
+                    <th>LOCATION</th>
+                    <th>TEMPERATURE</th>
+                    <th>HUMIDITY</th>
+                    <th>RAINFALL</th>
+                    <th>WIND SPEED</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in weather_records %}
+                <tr>
+                    <td>{{ record.recorded_date.strftime('%d %b %Y') }}</td>
+                    <td>{{ record.location }}</td>
+                    <td>{{ record.temperature }} °C</td>
+                    <td>{{ record.humidity }}%</td>
+                    <td>{{ record.rainfall }} mm</td>
+                    <td>{{ record.wind_speed }} km/h</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="empty-state">No weather records available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

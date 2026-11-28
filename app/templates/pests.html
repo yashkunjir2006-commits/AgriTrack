@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+{% block title %}Pest Monitoring{% endblock %}
+{% block page_name %}Pest Monitoring{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">CROP PROTECTION</span>
+        <h1>Pest Monitoring</h1>
+        <p>Maintain pest information and monitor agricultural threats.</p>
+    </div>
+</div>
+
+<div class="panel form-panel">
+    <div class="panel-header">
+        <div>
+            <h3>Register New Pest</h3>
+            <p>Add pest information to the monitoring database.</p>
+        </div>
+        <i class="fas fa-bug panel-icon"></i>
+    </div>
+
+    <form method="POST" action="{{ url_for('main.add_pest') }}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Pest Name</label>
+                <input name="name" placeholder="e.g. Aphids" required>
+            </div>
+
+            <div class="form-group">
+                <label>Scientific Name</label>
+                <input name="scientific_name" placeholder="Scientific name">
+            </div>
+
+            <div class="form-group">
+                <label>Common Severity</label>
+                <select name="severity">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Description</label>
+                <textarea name="description" rows="3"
+                          placeholder="Describe the pest and its effects..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Add Pest
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <div>
+            <h3>Registered Pest Database</h3>
+            <p>{{ pests|length }} pest types recorded</p>
+        </div>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input id="tableSearch" placeholder="Search pests...">
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table id="pestTable">
+            <thead>
+                <tr>
+                    <th>PEST</th>
+                    <th>SCIENTIFIC NAME</th>
+                    <th>SEVERITY</th>
+                    <th>DESCRIPTION</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pest in pests %}
+                <tr>
+                    <td><strong>{{ pest.name }}</strong></td>
+                    <td><em>{{ pest.scientific_name or 'N/A' }}</em></td>
+                    <td>
+                        <span class="severity-badge severity-{{ (pest.severity or 'unknown')|lower }}">
+                            {{ pest.severity or 'Unknown' }}
+                        </span>
+                    </td>
+                    <td>{{ pest.description or 'N/A' }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4" class="empty-state">No pests registered.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

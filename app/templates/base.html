@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AgriTrack{% endblock %} | AgriTrack</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fa-solid fa-leaf"></i>
+            <div>
+                <h2>AgriTrack</h2>
+                <small>Smart Agriculture</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-label">OVERVIEW</div>
+
+            <a href="{{ url_for('main.dashboard') }}" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <div class="nav-label">FARM MANAGEMENT</div>
+
+            <a href="{{ url_for('main.farmers') }}" class="nav-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Farmers</span>
+            </a>
+
+            <a href="{{ url_for('main.crops') }}" class="nav-link">
+                <i class="fa-solid fa-seedling"></i>
+                <span>Crops</span>
+            </a>
+
+            <a href="{{ url_for('main.inspections') }}" class="nav-link">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Inspections</span>
+            </a>
+
+            <div class="nav-label">MONITORING</div>
+
+            <a href="{{ url_for('main.pests') }}" class="nav-link">
+                <i class="fa-solid fa-bug"></i>
+                <span>Pest Monitoring</span>
+            </a>
+
+            <a href="{{ url_for('main.weather') }}" class="nav-link">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <span>Weather</span>
+            </a>
+
+            <a href="{{ url_for('main.treatments') }}" class="nav-link">
+                <i class="fa-solid fa-spray-can"></i>
+                <span>Treatments</span>
+            </a>
+
+            <div class="nav-label">REPORTS</div>
+
+            <a href="{{ url_for('main.analytics') }}" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+
+            <a href="{{ url_for('main.data_management') }}" class="nav-link">
+                <i class="fa-solid fa-database"></i>
+                <span>Data Management</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div style="font-size:12px;color:#c5d9cc;margin-bottom:12px;">
+                <i class="fa-solid fa-circle-check"></i>
+                Agricultural Monitoring System
+            </div>
+            <a href="{{ url_for('main.logout') }}" class="nav-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div style="display:flex;align-items:center;gap:14px;">
+                <button class="menu-toggle" type="button">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h2>AgriTrack Management</h2>
+                    <small style="color:#64748b;">Agricultural Intelligence Platform</small>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div style="text-align:right;">
+                    <strong>{{ session.get('username', 'Administrator') }}</strong>
+                    <div style="font-size:11px;color:#64748b;">System Administrator</div>
+                </div>
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+        <footer style="text-align:center;padding:25px 0;color:#94a3b8;font-size:11px;">
+            © 2026 AgriTrack | Smart Agricultural Monitoring System
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

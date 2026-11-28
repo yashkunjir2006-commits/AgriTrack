@@ -1,0 +1,22 @@
+
+date,location,crop,pest,severity,affected_area,crop_stage,temperature,humidity,rainfall,pesticide
+2026-06-10,Pune,Tomato,Aphids,High,2.5,Flowering,31,78,12,Neem Oil
+2026-06-11,Baramati,Cotton,Bollworm,High,4.0,Fruiting,33,65,4,Emamectin Benzoate
+2026-06-12,Loni,Sugarcane,Whitefly,Medium,1.5,Vegetative,30,72,8,Neem Oil
+2026-06-13,Hadapsar,Tomato,Leaf Miner,Low,0.8,Flowering,29,80,15,Yellow Sticky Trap
+2026-06-14,Pune,Maize,Stem Borer,High,3.2,Vegetative,34,60,2,Chlorantraniliprole
+2026-06-15,Baramati,Soybean,Whitefly,Medium,2.0,Flowering,32,75,10,Neem Oil
+2026-06-16,Loni,Cotton,Aphids,Low,0.6,Vegetative,30,68,5,Insecticidal Soap
+2026-06-17,Hadapsar,Tomato,Fruit Borer,High,3.8,Fruiting,31,82,18,Bacillus Thuringiensis
+2026-06-18,Pune,Sugarcane,Whitefly,Medium,1.8,Vegetative,32,70,7,Neem Oil
+2026-06-19,Baramati,Maize,Stem Borer,High,4.5,Flowering,35,58,0,Chlorantraniliprole
+2026-06-20,Loni,Soybean,Aphids,Low,0.5,Flowering,29,76,11,Neem Oil
+2026-06-21,Hadapsar,Cotton,Bollworm,Medium,2.7,Fruiting,33,67,3,Emamectin Benzoate
+2026-06-22,Pune,Tomato,Fruit Borer,High,3.0,Fruiting,32,84,20,Bacillus Thuringiensis
+2026-06-23,Baramati,Sugarcane,Whitefly,Low,0.7,Vegetative,31,69,6,Neem Oil
+2026-06-24,Loni,Maize,Stem Borer,Medium,2.2,Vegetative,34,62,1,Chlorantraniliprole
+2026-06-25,Hadapsar,Soybean,Whitefly,High,3.5,Flowering,30,79,14,Neem Oil
+2026-06-26,Pune,Cotton,Aphids,Medium,1.9,Fruiting,32,73,9,Insecticidal Soap
+2026-06-27,Baramati,Tomato,Leaf Miner,Low,0.9,Vegetative,28,81,16,Yellow Sticky Trap
+2026-06-28,Loni,Sugarcane,Whitefly,High,3.7,Vegetative,33,71,5,Neem Oil
+2026-06-29,Hadapsar,Maize,Stem Borer,Medium,2.4,Flowering,34,64,2,Chlorantraniliprole

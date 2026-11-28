@@ -1,0 +1,136 @@
+
+{% extends "base.html" %}
+
+{% block title %}New Inspection{% endblock %}
+{% block page_name %}New Inspection{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">FIELD OPERATIONS</span>
+        <h1>Record New Inspection</h1>
+        <p>Enter crop and pest observation details.</p>
+    </div>
+
+    <a href="{{ url_for('main.inspections') }}" class="btn btn-outline">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+</div>
+
+<div class="panel form-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Inspection Information</h3>
+            <p>Complete the following field observation details.</p>
+        </div>
+        <i class="fas fa-clipboard-list panel-icon"></i>
+    </div>
+
+    <form method="POST" action="{{ url_for('main.inspection_form') }}">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Farmer</label>
+                <select name="farmer_id">
+                    <option value="">Select Farmer</option>
+                    {% for farmer in farmers %}
+                    <option value="{{ farmer.id }}">{{ farmer.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Crop</label>
+                <select name="crop_id">
+                    <option value="">Select Crop</option>
+                    {% for crop in crops %}
+                    <option value="{{ crop.id }}">
+                        {{ crop.name }} - {{ crop.variety }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Pest Observed</label>
+                <select name="pest_id">
+                    <option value="">Select Pest</option>
+                    {% for pest in pests %}
+                    <option value="{{ pest.id }}">{{ pest.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Inspection Date</label>
+                <input type="date" name="inspection_date"
+                       value="{{ request.form.get('inspection_date', '') }}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" name="location"
+                       value="{{ request.form.get('location', '') }}"
+                       placeholder="Enter village or field location"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Crop Growth Stage</label>
+                <select name="crop_stage">
+                    <option value="">Select Stage</option>
+                    {% for stage in ['Seedling', 'Vegetative', 'Flowering', 'Fruiting', 'Maturity'] %}
+                    <option value="{{ stage }}"
+                        {% if request.form.get('crop_stage') == stage %}selected{% endif %}>
+                        {{ stage }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Affected Area (Acres)</label>
+                <input type="number" name="affected_area"
+                       min="0" step="0.01"
+                       value="{{ request.form.get('affected_area', '') }}"
+                       placeholder="e.g. 2.5">
+            </div>
+
+            <div class="form-group">
+                <label>Pest Severity</label>
+                <select name="severity" required>
+                    {% for level in ['Low', 'Medium', 'High'] %}
+                    <option value="{{ level }}"
+                        {% if request.form.get('severity', 'Low') == level %}selected{% endif %}>
+                        {{ level }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Additional Observations</label>
+                <textarea name="notes" rows="4"
+                          placeholder="Describe symptoms and field conditions...">{{ request.form.get('notes', '') }}</textarea>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="reset" class="btn btn-outline">
+                Clear Form
+            </button>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Save Inspection
+            </button>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

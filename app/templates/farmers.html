@@ -1,0 +1,79 @@
+
+{% extends "base.html" %}
+{% block title %}Farmers{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <div class="eyebrow">FARM MANAGEMENT</div>
+        <h1>Farmers</h1>
+        <p>Manage farmer details and village information.</p>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h3><i class="fa-solid fa-user-plus"></i> Add New Farmer</h3>
+    </div>
+    <form method="POST" action="{{ url_for('main.add_farmer') }}" class="form-grid">
+        <div class="form-group">
+            <label>Farmer Name *</label>
+            <input type="text" name="name" placeholder="Enter farmer name" required>
+        </div>
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" name="phone" placeholder="Enter phone number">
+        </div>
+        <div class="form-group">
+            <label>Village</label>
+            <input type="text" name="village" placeholder="Enter village">
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i> Add Farmer
+            </button>
+        </div>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h3>Registered Farmers</h3>
+        <span>{{ farmers|length }} farmers</span>
+    </div>
+    <div class="search-box">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" id="tableSearch" placeholder="Search farmers...">
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Farmer Name</th>
+                    <th>Phone</th>
+                    <th>Village</th>
+                    <th>Registered On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for farmer in farmers %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td><strong>{{ farmer.name }}</strong></td>
+                    <td>{{ farmer.phone or '—' }}</td>
+                    <td>{{ farmer.village or '—' }}</td>
+                    <td>{{ farmer.created_at.strftime('%d %b %Y') if farmer.created_at else '—' }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        No farmers registered yet. Add your first farmer above.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

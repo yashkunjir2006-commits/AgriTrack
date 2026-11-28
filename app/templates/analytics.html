@@ -1,0 +1,161 @@
+
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block page_name %}Analytics & Reports{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">DATA INTELLIGENCE</span>
+        <h1>Agricultural Analytics</h1>
+        <p>Understand pest patterns, crop observations and regional trends.</p>
+    </div>
+    <button class="btn btn-outline" onclick="window.print()">
+        <i class="fas fa-print"></i> Print Report
+    </button>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon green"><i class="fas fa-clipboard-check"></i></div>
+        <h2>{{ inspections|length }}</h2>
+        <p>Total observations</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange"><i class="fas fa-location-dot"></i></div>
+        <h2>{{ location_labels|length }}</h2>
+        <p>Locations monitored</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue"><i class="fas fa-wheat-awn"></i></div>
+        <h2>{{ crop_labels|length }}</h2>
+        <p>Crop categories</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon red"><i class="fas fa-triangle-exclamation"></i></div>
+        <h2>
+            {% set high_count = namespace(value=0) %}
+            {% for item in inspections %}
+                {% if item.severity == 'High' %}
+                    {% set high_count.value = high_count.value + 1 %}
+                {% endif %}
+            {% endfor %}
+            {{ high_count.value }}
+        </h2>
+        <p>High severity reports</p>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="panel chart-panel">
+        <div class="panel-header">
+            <div>
+                <h3>Pest Severity Analysis</h3>
+                <p>Distribution of pest severity levels</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="analyticsSeverity"></canvas>
+        </div>
+    </div>
+
+    <div class="panel chart-panel">
+        <div class="panel-header">
+            <div>
+                <h3>Crop-wise Analysis</h3>
+                <p>Reports recorded for each crop</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="analyticsCrop"></canvas>
+        </div>
+    </div>
+
+    <div class="panel chart-panel full-width">
+        <div class="panel-header">
+            <div>
+                <h3>Location-wise Pest Reports</h3>
+                <p>Comparison of field reports across locations</p>
+            </div>
+        </div>
+        <div class="chart-container large-chart">
+            <canvas id="analyticsLocation"></canvas>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const severityLabels = {{ severity_labels | tojson }};
+const severityValues = {{ severity_values | tojson }};
+const cropLabels = {{ crop_labels | tojson }};
+const cropValues = {{ crop_values | tojson }};
+const locationLabels = {{ location_labels | tojson }};
+const locationValues = {{ location_values | tojson }};
+
+new Chart(document.getElementById("analyticsSeverity"), {
+    type: "doughnut",
+    data: {
+        labels: severityLabels,
+        datasets: [{
+            data: severityValues,
+            backgroundColor: ["#16a34a", "#f59e0b", "#dc2626", "#94a3b8"],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: "bottom" } }
+    }
+});
+
+new Chart(document.getElementById("analyticsCrop"), {
+    type: "bar",
+    data: {
+        labels: cropLabels,
+        datasets: [{
+            label: "Reports",
+            data: cropValues,
+            backgroundColor: "#23864b",
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+    }
+});
+
+new Chart(document.getElementById("analyticsLocation"), {
+    type: "bar",
+    data: {
+        labels: locationLabels,
+        datasets: [{
+            label: "Pest Reports",
+            data: locationValues,
+            backgroundColor: "#3b82f6",
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,99 @@
+
+{% extends "base.html" %}
+{% block title %}Data Management{% endblock %}
+{% block page_name %}Data Management{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">SYSTEM ADMINISTRATION</span>
+        <h1>Data Management</h1>
+        <p>Monitor your agricultural database and stored records.</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon green"><i class="fas fa-users"></i></div>
+        <h2>{{ farmers }}</h2>
+        <p>Farmer Records</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue"><i class="fas fa-wheat-awn"></i></div>
+        <h2>{{ crops }}</h2>
+        <p>Crop Records</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange"><i class="fas fa-bug"></i></div>
+        <h2>{{ pests }}</h2>
+        <p>Pest Records</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon red"><i class="fas fa-clipboard-check"></i></div>
+        <h2>{{ inspections }}</h2>
+        <p>Inspection Records</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue"><i class="fas fa-cloud-sun"></i></div>
+        <h2>{{ weather }}</h2>
+        <p>Weather Records</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green"><i class="fas fa-flask"></i></div>
+        <h2>{{ treatments }}</h2>
+        <p>Treatment Records</p>
+    </div>
+
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <div>
+            <h3>Database Overview</h3>
+            <p>Current record counts across AgriTrack modules.</p>
+        </div>
+        <i class="fas fa-database panel-icon"></i>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>DATABASE MODULE</th>
+                    <th>RECORD COUNT</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for name, count in [
+                    ('Farmers', farmers),
+                    ('Crops', crops),
+                    ('Pests', pests),
+                    ('Inspections', inspections),
+                    ('Weather', weather),
+                    ('Treatments', treatments)
+                ] %}
+                <tr>
+                    <td><strong>{{ name }}</strong></td>
+                    <td>{{ count }}</td>
+                    <td>
+                        <span class="severity-badge severity-low">
+                            Available
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,290 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">AGRICULTURAL OVERVIEW</div>
+        <h1>Dashboard</h1>
+        <p>Monitor farm activities, crop health and pest observations.</p>
+    </div>
+
+    <a href="{{ url_for('main.inspection_form') }}" class="btn btn-primary">
+        <i class="fa-solid fa-plus"></i> New Inspection
+    </a>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <i class="fa-solid fa-clipboard-check"></i>
+        </div>
+        <h2>{{ stats.total_inspections }}</h2>
+        <p>Total Inspections</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <i class="fa-solid fa-users"></i>
+        </div>
+        <h2>{{ stats.total_farmers }}</h2>
+        <p>Registered Farmers</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">
+            <i class="fa-solid fa-seedling"></i>
+        </div>
+        <h2>{{ stats.total_crops }}</h2>
+        <p>Registered Crops</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon red">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h2>{{ stats.high_severity }}</h2>
+        <p>High Severity Reports</p>
+    </div>
+
+</div>
+
+<div class="dashboard-grid">
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h3>Pest Severity Distribution</h3>
+                <p>Inspection reports by severity level</p>
+            </div>
+            <i class="fa-solid fa-chart-pie panel-icon"></i>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="severityChart"></canvas>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h3>Inspections by Crop</h3>
+                <p>Crop-wise inspection comparison</p>
+            </div>
+            <i class="fa-solid fa-chart-column panel-icon"></i>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="cropChart"></canvas>
+        </div>
+    </section>
+
+    <section class="panel full-width">
+        <div class="panel-header">
+            <div>
+                <h3>Recent Field Inspections</h3>
+                <p>Latest agricultural inspection reports</p>
+            </div>
+
+            <a href="{{ url_for('main.inspections') }}" class="btn btn-outline">
+                View All <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>DATE</th>
+                        <th>FARMER</th>
+                        <th>CROP</th>
+                        <th>PEST</th>
+                        <th>LOCATION</th>
+                        <th>SEVERITY</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in recent_inspections %}
+                    <tr>
+                        <td>{{ item.inspection_date.strftime('%d %b %Y') if item.inspection_date else '-' }}</td>
+
+                        <td>{{ item.farmer.name if item.farmer else 'Unknown' }}</td>
+
+                        <td>{{ item.crop.name if item.crop else 'Unknown' }}</td>
+
+                        <td>{{ item.pest.name if item.pest else 'Not specified' }}</td>
+
+                        <td>{{ item.location }}</td>
+
+                        <td>
+                            <span class="severity-badge severity-{{ (item.severity or 'low')|lower }}">
+                                {{ item.severity or 'Unknown' }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <i class="fa-solid fa-inbox"></i>
+                            <br>
+                            No inspection records available yet.
+                            <br><br>
+                            <a href="{{ url_for('main.inspection_form') }}" class="btn btn-primary">
+                                Add First Inspection
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h3>System Summary</h3>
+                <p>Current monitoring statistics</p>
+            </div>
+            <i class="fa-solid fa-chart-simple panel-icon"></i>
+        </div>
+
+        <div style="display:grid;gap:18px;">
+
+            <div style="display:flex;justify-content:space-between;">
+                <span><i class="fa-solid fa-bug" style="color:#dc2626;"></i> Pest Types</span>
+                <strong>{{ stats.total_pests }}</strong>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;">
+                <span><i class="fa-solid fa-spray-can" style="color:#23864b;"></i> Treatments</span>
+                <strong>{{ stats.total_treatments }}</strong>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;">
+                <span><i class="fa-solid fa-users" style="color:#3b82f6;"></i> Farmers</span>
+                <strong>{{ stats.total_farmers }}</strong>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;">
+                <span><i class="fa-solid fa-seedling" style="color:#23864b;"></i> Crops</span>
+                <strong>{{ stats.total_crops }}</strong>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h3>Quick Actions</h3>
+                <p>Manage agricultural records</p>
+            </div>
+            <i class="fa-solid fa-bolt panel-icon"></i>
+        </div>
+
+        <div style="display:grid;gap:12px;">
+            <a href="{{ url_for('main.farmers') }}" class="btn btn-outline">
+                <i class="fa-solid fa-user-plus"></i> Manage Farmers
+            </a>
+
+            <a href="{{ url_for('main.crops') }}" class="btn btn-outline">
+                <i class="fa-solid fa-seedling"></i> Manage Crops
+            </a>
+
+            <a href="{{ url_for('main.pests') }}" class="btn btn-outline">
+                <i class="fa-solid fa-bug"></i> Manage Pests
+            </a>
+
+            <a href="{{ url_for('main.weather') }}" class="btn btn-outline">
+                <i class="fa-solid fa-cloud-sun"></i> Weather Records
+            </a>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const severityLabels = {{ severity_labels|tojson }};
+    const severityValues = {{ severity_values|tojson }};
+
+    const cropLabels = {{ crop_labels|tojson }};
+    const cropValues = {{ crop_values|tojson }};
+
+    const severityCanvas = document.getElementById("severityChart");
+
+    new Chart(severityCanvas, {
+        type: "doughnut",
+        data: {
+            labels: severityLabels,
+            datasets: [{
+                data: severityValues,
+                backgroundColor: ["#23864b", "#f59e0b", "#dc2626", "#64748b"],
+                borderWidth: 0,
+                hoverOffset: 7
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            },
+            cutout: "65%"
+        }
+    });
+
+    const cropCanvas = document.getElementById("cropChart");
+
+    new Chart(cropCanvas, {
+        type: "bar",
+        data: {
+            labels: cropLabels,
+            datasets: [{
+                label: "Inspections",
+                data: cropValues,
+                backgroundColor: "#23864b",
+                borderRadius: 6,
+                maxBarThickness: 45
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+
+});
+</script>
+
+{% endblock %}
+

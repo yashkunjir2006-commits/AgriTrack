@@ -1,0 +1,8 @@
+
+pest,scientific_name,common_severity,description
+Aphids,Aphidoidea,Medium,Sap-sucking insects affecting crop growth
+Bollworm,Helicoverpa armigera,High,Larvae damaging cotton bolls and fruits
+Whitefly,Bemisia tabaci,Medium,Sap-sucking pest that can transmit plant viruses
+Leaf Miner,Liriomyza trifolii,Low,Larvae creating tunnels in plant leaves
+Stem Borer,Chilo partellus,High,Larvae damaging crop stems
+Fruit Borer,Helicoverpa armigera,High,Larvae feeding on fruits and flowers
